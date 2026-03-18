@@ -1,0 +1,674 @@
+You are a senior full-stack developer.
+Build a Mini Drive Web Application (File Uploader) similar to a simplified cloud storage system.
+
+Project Overview
+
+Create a web application where users can:
+
+Sign up and log in
+
+Upload small files (PDFs or images)
+
+View and delete their own uploaded files
+
+Share files with access permissions
+
+Request access to shared files
+
+An Admin user should have access to view and manage all uploaded files across users.
+
+Technical Requirements
+Tech Stack
+
+Use the following stack:
+
+Frontend:
+
+React (or Next.js)
+
+Tailwind CSS
+
+Axios for API calls
+
+Backend:
+
+Node.js
+
+Express.js
+
+Database:
+
+MongoDB
+
+Authentication:
+
+JWT authentication
+
+Password hashing using bcrypt
+
+File Storage:
+
+Store files using either:
+
+Local server storage (for simplicity)
+
+OR Cloudinary / AWS S3 if easier
+
+Deployment:
+
+Frontend → Vercel
+
+Backend → Render
+
+Core Features
+1. Authentication System
+
+Implement a full authentication system.
+
+User Signup:
+
+Email
+
+Password
+
+Password confirmation
+
+User Login:
+
+Email
+
+Password
+
+Requirements:
+
+Use JWT tokens
+
+Hash passwords with bcrypt
+
+Maintain login sessions
+
+Protected routes for authenticated users
+
+Admin Account:
+
+Admin role stored in database
+
+Admin has elevated permissions
+
+Example user model:
+
+User
+- _id
+- email
+- password
+- role (user | admin)
+- createdAt
+2. File Upload System
+
+Users should be able to upload files.
+
+Allowed files:
+
+Images (jpg, png)
+
+PDFs
+
+File metadata stored in database.
+
+Example File Model:
+
+File
+- _id
+- filename
+- fileUrl
+- ownerId
+- createdAt
+
+Features:
+
+Upload file
+
+Store metadata
+
+Display uploaded files in a grid or list UI
+
+Users should only see their own files.
+
+3. View & Delete Files
+
+Users should be able to:
+
+View file
+Delete file
+
+Constraints:
+
+Only the owner can delete their file
+
+UI should update instantly after deletion
+
+4. Admin Dashboard
+
+Admin users should have a special dashboard.
+
+Admin capabilities:
+
+View all uploaded files
+
+See which user uploaded each file
+
+Delete any file
+
+Example Admin UI table:
+
+User Email | File Name | Upload Date | Delete Button
+
+5. File Sharing with Access Control
+
+Implement a shareable link system.
+
+When a user shares a file:
+
+A unique link should be generated.
+
+Example:
+
+/share/{fileId}
+
+If another user opens the link:
+
+They should see:
+
+"Access Required — Request Permission"
+
+They can click Request Access.
+
+The file owner should receive the request.
+
+The owner can grant permissions:
+
+Can View
+
+Can Edit
+
+Example Access Model:
+
+AccessRequest
+- _id
+- fileId
+- requesterId
+- ownerId
+- permission (view | edit)
+- status (pending | approved | rejected)
+UI Pages Required
+
+Authentication:
+
+Login Page
+
+Signup Page
+
+User Dashboard:
+
+Upload File
+
+View My Files
+
+Delete Files
+
+Share Files
+
+Admin Dashboard:
+
+View All Files
+
+Delete Any File
+
+Shared File Page:
+
+Access Request
+
+File Viewer
+
+API Endpoints
+
+Auth:
+
+POST /api/auth/signup
+POST /api/auth/login
+
+Files:
+
+POST /api/files/upload
+GET /api/files/myfiles
+DELETE /api/files/:id
+
+Admin:
+
+GET /api/admin/files
+DELETE /api/admin/files/:id
+
+Sharing:
+
+POST /api/share/:fileId/request
+POST /api/share/:requestId/approve
+GET /api/share/:fileId
+Deployment
+
+Deploy:
+
+Frontend → Vercel
+Backend → Render
+
+Ensure:
+
+Environment variables
+
+CORS configuration
+
+Production build
+
+Deliverables
+
+The final output should include:
+
+Complete project folder structure
+
+Backend API implementation
+
+Frontend UI implementation
+
+MongoDB schema definitions
+
+Deployment instructions
+
+Environment variable setup
+
+Live deployment links
+
+If possible, structure the project like this:
+
+mini-drive
+ ├ backend
+ │  ├ controllers
+ │  ├ models
+ │  ├ routes
+ │  ├ middleware
+ │  └ server.js
+ │
+ └ frontend
+    ├ components
+    ├ pages
+    ├ services
+    └ App.jsx
+
+Focus on clean architecture, security, and simple UI.
+
+If you want, I can also give you a much stronger version of this prompt that makes Antigravity generate almost the entire project automatically (90% code ready) so you can finish this 2-day task in like 6-8 hours. 🚀
+
+sure give me the best strongest prompt such that the project is actually very strong
+
+Anirudh, since you only have 2 days, the best strategy is to give Antigravity a very strict system-style prompt so it generates production-quality architecture, not a toy project. The prompt below forces it to build:
+
+proper RBAC (role-based access control)
+
+secure file handling
+
+clean backend architecture
+
+shareable links + permission requests
+
+admin moderation
+
+ready for deployment
+
+Paste this entire prompt into Antigravity.
+
+Strong Production-Level Prompt
+
+You are a senior full-stack engineer and system architect.
+
+Build a production-quality Mini Drive (File Uploader System) similar to a simplified Google Drive with authentication, file management, admin moderation, and access-controlled sharing.
+
+The application must be secure, scalable, and deployable.
+
+Core Stack (MANDATORY)
+
+Frontend
+
+Next.js (App Router)
+
+TailwindCSS
+
+Axios
+
+React Query (for API state)
+
+Backend
+
+Node.js
+
+Express.js
+
+JWT authentication
+
+bcrypt password hashing
+
+Database
+
+MongoDB with Mongoose
+
+File Storage
+
+Cloudinary (preferred) OR local storage fallback
+
+Deployment
+Frontend → Vercel
+Backend → Render
+
+Architecture Requirements
+
+Follow a clean scalable architecture.
+
+Backend structure:
+
+backend
+ ├ config
+ │   └ db.js
+ │   └ cloudinary.js
+ │
+ ├ controllers
+ │   ├ authController.js
+ │   ├ fileController.js
+ │   ├ adminController.js
+ │   └ shareController.js
+ │
+ ├ middleware
+ │   ├ authMiddleware.js
+ │   ├ roleMiddleware.js
+ │   └ uploadMiddleware.js
+ │
+ ├ models
+ │   ├ User.js
+ │   ├ File.js
+ │   └ AccessRequest.js
+ │
+ ├ routes
+ │   ├ authRoutes.js
+ │   ├ fileRoutes.js
+ │   ├ adminRoutes.js
+ │   └ shareRoutes.js
+ │
+ └ server.js
+
+Frontend structure:
+
+frontend
+ ├ app
+ │   ├ login
+ │   ├ signup
+ │   ├ dashboard
+ │   ├ admin
+ │   └ share
+ │
+ ├ components
+ │   ├ FileCard
+ │   ├ UploadBox
+ │   ├ FileGrid
+ │   ├ AccessRequestPanel
+ │   └ Navbar
+ │
+ ├ services
+ │   └ api.js
+ │
+ ├ hooks
+ │   └ useAuth.js
+Feature Requirements
+1 Authentication System
+
+Users can:
+
+Sign Up
+Log In
+Stay Logged In
+
+Use:
+
+JWT authentication
+bcrypt password hashing
+
+User model:
+
+User
+_id
+email
+password
+role (user | admin)
+createdAt
+
+Add middleware:
+
+authMiddleware
+verifyToken
+roleMiddleware
+
+Admin role must have elevated privileges.
+
+2 File Upload System
+
+Users must be able to upload:
+
+Images (jpg, png)
+PDF files
+
+Use:
+
+Multer for file uploads.
+
+Files should be stored on:
+
+Cloudinary OR local storage.
+
+File model:
+
+File
+_id
+filename
+fileUrl
+fileType
+owner
+size
+createdAt
+
+Users should only see their own files.
+
+3 File Management
+
+Users can:
+
+View uploaded files
+Delete their files
+Generate share links
+
+UI should display files in a grid layout similar to Google Drive.
+
+Each file card should include:
+
+File preview
+Upload date
+Delete button
+Share button
+
+4 File Sharing System (Access Controlled)
+
+When a user shares a file:
+
+Generate a public share link.
+
+Example:
+
+/share/{fileId}
+
+If another user opens the link:
+
+If they do not have permission → show:
+
+"Access Required – Request Permission"
+
+They can click Request Access.
+
+The file owner will see requests.
+
+Owner can approve:
+
+Can View
+Can Edit
+
+AccessRequest model:
+
+AccessRequest
+_id
+file
+requester
+owner
+permission (view | edit)
+status (pending | approved | rejected)
+createdAt
+5 Admin Dashboard
+
+Admin user must have a special dashboard.
+
+Admin capabilities:
+
+View all uploaded files
+See which user uploaded each file
+Delete any file
+View platform statistics
+
+Admin panel should show:
+
+Total Users
+Total Files
+Recent Uploads
+
+Admin UI table:
+
+User Email | File Name | File Type | Upload Date | Delete
+
+Security Requirements
+
+Implement:
+
+File type validation
+Max upload size limit (10MB)
+JWT protected routes
+Role-based authorization
+
+Prevent:
+
+Users accessing other users' files
+Unauthorized file deletion
+
+API Design
+
+Auth
+
+POST /api/auth/signup
+POST /api/auth/login
+
+Files
+
+POST /api/files/upload
+GET /api/files/myfiles
+DELETE /api/files/:id
+POST /api/files/share/:id
+
+Sharing
+
+GET /api/share/:fileId
+POST /api/share/request
+POST /api/share/approve
+POST /api/share/reject
+
+Admin
+
+GET /api/admin/files
+DELETE /api/admin/files/:id
+GET /api/admin/stats
+UI Pages
+
+Authentication
+
+Login Page
+Signup Page
+
+User Dashboard
+
+Upload file
+View files
+Delete files
+Share files
+
+Admin Dashboard
+
+View all files
+Delete any file
+View statistics
+
+Share Page
+
+File preview
+Request access
+
+Deployment Requirements
+
+Deploy the application:
+
+Frontend → Vercel
+Backend → Render
+
+Ensure:
+
+CORS configuration
+Environment variables
+Production build
+
+Environment variables:
+
+MONGO_URI=
+JWT_SECRET=
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+UI Design Guidelines
+
+Use:
+
+TailwindCSS
+Clean minimal design
+
+Include:
+
+Responsive layout
+Drag & drop upload
+File preview cards
+
+Bonus Features (If Time Allows)
+
+Search files
+File size display
+Download button
+File type icons
+Dark mode
+
+Final Deliverables
+
+Provide:
+
+Complete backend code
+Complete frontend code
+MongoDB schemas
+API implementation
+Deployment instructions
+
+The code must be clean, well-commented, and production-ready.
